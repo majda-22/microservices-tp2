@@ -4,7 +4,10 @@ HERE=Path(__file__).resolve().parent
 for service,port in [('discovery',8761),('config',8889),('customer',8281),('inventory',8282),('billing',8283),('gateway',8888)]:
  s,b=wait_json(f'http://localhost:{port}/actuator/health',lambda s,b:s==200 and b.get('status')=='UP')
  check(f'{service}: health UP',True)
-s,registry=request('http://localhost:8761/eureka/apps',headers={'Accept':'application/json'})
+for attempt in range(60):
+ s,registry=request('http://localhost:8761/eureka/apps',headers={'Accept':'application/json'})
+ if s==200 and len(registry.get('applications',{}).get('application',[]))>=5:break
+ time.sleep(2)
 names={a['name'] for a in registry['applications']['application']}
 check('Eureka registration',{'CUSTOMER-SERVICE','INVENTORY-SERVICE','BILLING-SERVICE','GATEWAY-SERVICE','CONFIG-SERVICE'}<=names,sorted(names))
 s,config=request('http://localhost:8889/customer-service/default')
