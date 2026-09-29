@@ -7,8 +7,11 @@ start(){
  if [ -f ".runtime/$1.pid" ];then
   pid=$(cat ".runtime/$1.pid")
   if kill -0 "$pid" 2>/dev/null;then
-   if tr '\0' ' ' <"/proc/$pid/cmdline" | grep -q "$1/target/$1-1.0.0.jar";then return;fi
-   echo "PID occupé par un autre processus : $pid" >&2;return 1
+   cmd=$(tr '\0' ' ' <"/proc/$pid/cmdline" 2>/dev/null || true)
+   if [ -n "$cmd" ];then
+    case "$cmd" in *"$1/target/$1-1.0.0.jar"*) return;; esac
+    echo "PID occupé par un autre processus : $pid" >&2;return 1
+   fi
   fi
  fi
  java -Xms64m -Xmx256m -jar "$1/target/$1-1.0.0.jar" >".runtime/$1.log" 2>&1 & echo $! >".runtime/$1.pid"
