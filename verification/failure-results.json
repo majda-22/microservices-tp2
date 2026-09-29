@@ -1,0 +1,17 @@
+{
+  "verified_at_utc": "2026-12-11T11:55:55Z",
+  "checks": [
+    {
+      "test": "Invoice remains available during customer failure",
+      "result": "PASS"
+    },
+    {
+      "test": "Response explicitly marked degraded",
+      "result": "PASS"
+    },
+    {
+      "test": "Stored invoice total is preserved",
+      "result": "PASS"
+    }
+  ]
+}

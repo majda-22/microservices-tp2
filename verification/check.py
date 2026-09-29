@@ -28,7 +28,7 @@ s,_=request(f"http://localhost:8281/customers/{new['id']}");check('Missing custo
 s,_=request('http://localhost:8281/customers','POST',{'name':'Invalide','email':'bad-email'});check('Invalid email rejected',s==400)
 s,_=request('http://localhost:8282/products','POST',{'name':'Produit invalide','price':-1,'quantity':5});check('Negative product price rejected',s==400)
 s,static=wait_json('http://localhost:8890/customer-service/customers');check('Static gateway routing',s==200 and len(static)==len(customers))
-s,refresh=request('http://localhost:8281/actuator/refresh','POST',b'');check('Configuration refresh endpoint',s==200)
+s,refresh=request('http://localhost:8281/actuator/refresh','POST',{});check('Configuration refresh endpoint',s==200)
 for port in [8281,8282,8283]:
  s,spec=request(f'http://localhost:{port}/v3/api-docs');check(f'OpenAPI {port}',s==200 and bool(spec['paths']))
 save(HERE/'results.json')

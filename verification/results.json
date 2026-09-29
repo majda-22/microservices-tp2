@@ -1,0 +1,109 @@
+{
+  "verified_at_utc": "2026-12-11T11:52:05Z",
+  "checks": [
+    {
+      "test": "discovery: health UP",
+      "result": "PASS"
+    },
+    {
+      "test": "config: health UP",
+      "result": "PASS"
+    },
+    {
+      "test": "customer: health UP",
+      "result": "PASS"
+    },
+    {
+      "test": "inventory: health UP",
+      "result": "PASS"
+    },
+    {
+      "test": "billing: health UP",
+      "result": "PASS"
+    },
+    {
+      "test": "gateway: health UP",
+      "result": "PASS"
+    },
+    {
+      "test": "Eureka registration",
+      "result": "PASS",
+      "detail": [
+        "BILLING-SERVICE",
+        "CONFIG-SERVICE",
+        "CUSTOMER-SERVICE",
+        "GATEWAY-SERVICE",
+        "INVENTORY-SERVICE"
+      ]
+    },
+    {
+      "test": "Configuration served from Git",
+      "result": "PASS"
+    },
+    {
+      "test": "Refresh-scoped configuration controller",
+      "result": "PASS"
+    },
+    {
+      "test": "Dynamic gateway customer routing",
+      "result": "PASS"
+    },
+    {
+      "test": "Dynamic gateway product routing",
+      "result": "PASS"
+    },
+    {
+      "test": "Feign invoice enrichment",
+      "result": "PASS"
+    },
+    {
+      "test": "Persisted invoice total",
+      "result": "PASS",
+      "detail": 13800.0
+    },
+    {
+      "test": "Customer creation",
+      "result": "PASS"
+    },
+    {
+      "test": "Customer update",
+      "result": "PASS"
+    },
+    {
+      "test": "Customer deletion",
+      "result": "PASS"
+    },
+    {
+      "test": "Missing customer status",
+      "result": "PASS"
+    },
+    {
+      "test": "Invalid email rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "Negative product price rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "Static gateway routing",
+      "result": "PASS"
+    },
+    {
+      "test": "Configuration refresh endpoint",
+      "result": "PASS"
+    },
+    {
+      "test": "OpenAPI 8281",
+      "result": "PASS"
+    },
+    {
+      "test": "OpenAPI 8282",
+      "result": "PASS"
+    },
+    {
+      "test": "OpenAPI 8283",
+      "result": "PASS"
+    }
+  ]
+}
